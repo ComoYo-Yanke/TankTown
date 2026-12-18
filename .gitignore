@@ -1,0 +1,18 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+.claude/
+builds/
+video/
+screenshots/
+__pycache__/
+fleet_sources/
+**.import
+**.uid
+**.exe
+**.pck
+CLAUDE.*
+.edi**
+CREDITS.md
+export**
+PROGRESS**

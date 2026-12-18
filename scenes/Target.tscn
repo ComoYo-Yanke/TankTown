@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/Target.gd" id="1_script"]
+
+[node name="Target" type="StaticBody3D" groups=["targets"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_script")
+kind = 0
+max_hp = 2

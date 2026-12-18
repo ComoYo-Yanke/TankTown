@@ -1,0 +1,21 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Main.tscn" id="1_world"]
+[ext_resource type="Script" path="res://scripts/Session.gd" id="2_flow"]
+[ext_resource type="Script" path="res://scripts/Duel.gd" id="3_duel"]
+
+[ext_resource type="Script" path="res://scripts/Settings.gd" id="4_settings"]
+
+[node name="Game" instance=ExtResource("1_world")]
+
+[node name="Duel" type="Node3D" parent="."]
+script = ExtResource("3_duel")
+
+[node name="Session" type="CanvasLayer" parent="."]
+process_mode = 3
+layer = 12
+script = ExtResource("2_flow")
+
+[node name="Settings" type="CanvasLayer" parent="."]
+process_mode = 3
+script = ExtResource("4_settings")

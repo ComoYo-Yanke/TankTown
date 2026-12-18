@@ -1,0 +1,303 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/Atlas.gd" id="6_map"]
+[ext_resource type="Script" path="res://scripts/UI.gd" id="1_ui"]
+[ext_resource type="Script" path="res://scripts/Reticle.gd" id="2_reticle"]
+[ext_resource type="Script" path="res://scripts/PauseMenu.gd" id="3_pause"]
+[ext_resource type="Shader" path="res://assets/ui/scope_mask.gdshader" id="4_scope_shader"]
+
+[ext_resource type="Script" path="res://scripts/Instruments.gd" id="5_hud"]
+
+[sub_resource type="SystemFont" id="SystemFont_ui"]
+font_names = PackedStringArray("Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "SimHei", "Arial Unicode MS")
+
+[sub_resource type="Theme" id="Theme_ui"]
+default_font = SubResource("SystemFont_ui")
+default_font_size = 17
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_clear"]
+bg_color = Color(0.045, 0.06, 0.085, 0.86)
+border_width_left = 4
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+border_color = Color(1, 0.72, 0.3, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 18
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_scope"]
+shader = ExtResource("4_scope_shader")
+shader_parameter/aspect = 1.7777778
+shader_parameter/circle_radius = 0.42
+shader_parameter/scope_alpha = 1.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause"]
+bg_color = Color(0.028, 0.06, 0.069, 0.97)
+border_width_left = 4
+border_width_top = 0
+border_width_right = 0
+border_width_bottom = 0
+border_color = Color(0.95, 0.72, 0.34, 0.72)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 22
+
+[node name="UI" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_ui")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = SubResource("Theme_ui")
+
+[node name="ScopeMask" type="ColorRect" parent="Root"]
+visible = false
+material = SubResource("ShaderMaterial_scope")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Instruments" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_hud")
+
+[node name="Reticle" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -40.0
+offset_right = 40.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_reticle")
+
+[node name="CenterBanner" type="CenterContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ClearPanel" type="PanelContainer" parent="Root/CenterBanner"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_clear")
+
+[node name="ClearMargin" type="MarginContainer" parent="Root/CenterBanner/ClearPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 24
+
+[node name="ClearVBox" type="VBoxContainer" parent="Root/CenterBanner/ClearPanel/ClearMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="ClearTitle" type="Label" parent="Root/CenterBanner/ClearPanel/ClearMargin/ClearVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+theme_override_colors/font_outline_color = Color(0.15, 0.09, 0.02, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 44
+text = "靶场清空"
+horizontal_alignment = 1
+
+[node name="ClearSub" type="Label" parent="Root/CenterBanner/ClearPanel/ClearMargin/ClearVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.88, 0.94, 1)
+theme_override_font_sizes/font_size = 17
+text = "按 R 键重置靶场"
+horizontal_alignment = 1
+
+[node name="Atlas" type="Control" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+process_mode = 1
+script = ExtResource("6_map")
+
+[node name="PauseMenu" type="Control" parent="Root"]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_pause")
+
+[node name="Dim" type="ColorRect" parent="Root/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.015, 0.025, 0.04, 0.68)
+
+[node name="Center" type="CenterContainer" parent="Root/PauseMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MenuPanel" type="PanelContainer" parent="Root/PauseMenu/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pause")
+
+[node name="MenuMargin" type="MarginContainer" parent="Root/PauseMenu/Center/MenuPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 26
+
+[node name="MenuVBox" type="VBoxContainer" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="MenuTitle" type="Label" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.46, 1)
+theme_override_font_sizes/font_size = 30
+text = "暂停训练"
+horizontal_alignment = 1
+
+[node name="MenuSub" type="Label" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 14
+text = "WASD   驾驶     左键   开火     右键   开镜     Shift   锁定"
+horizontal_alignment = 1
+
+[node name="SensitivityRow" type="HBoxContainer" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="SensName" type="Label" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox/SensitivityRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "鼠标灵敏度"
+
+[node name="SensitivitySlider" type="HSlider" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox/SensitivityRow"]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+min_value = 0.05
+max_value = 0.4
+step = 0.01
+value = 0.16
+
+[node name="SensitivityValue" type="Label" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox/SensitivityRow"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "0.16"
+horizontal_alignment = 2
+
+[node name="VolumeRow" type="HBoxContainer" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="VolName" type="Label" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox/VolumeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.9, 0.95, 1)
+theme_override_font_sizes/font_size = 15
+text = "主音量"
+
+[node name="VolumeSlider" type="HSlider" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox/VolumeRow"]
+custom_minimum_size = Vector2(190, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 100.0
+step = 1.0
+value = 100.0
+
+[node name="VolumeValue" type="Label" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox/VolumeRow"]
+custom_minimum_size = Vector2(46, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "100%"
+horizontal_alignment = 2
+
+[node name="Buttons" type="VBoxContainer" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ResumeButton" type="Button" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "继续训练     ESC"
+
+[node name="DefaultsButton" type="Button" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "恢复默认设置"
+
+[node name="ResetButton" type="Button" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "重新开始     R"
+
+[node name="QuitButton" type="Button" parent="Root/PauseMenu/Center/MenuPanel/MenuMargin/MenuVBox/Buttons"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "退出游戏"
+

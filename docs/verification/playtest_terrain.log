@@ -1,0 +1,63 @@
+Godot Engine v4.5.stable.mono.official.876b29033 - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4050 Laptop GPU
+
+=== Terrain & crushable trees playtest ===
+  PASS  Main scene loads with terrain — err=0
+-- terrain: enlarged map, flat city, hills, ditches --
+  PASS  Ground uses procedural Terrain script
+  PASS  map enlarged to 260 m x 260 m (was 140 m) — 260 m
+  PASS  terrain visual mesh generated
+  terrain AABB size=(260.0, 11.45339, 260.0) pos=(-130.0, -2.464945, -130.0) surfaces=1
+  PASS  terrain mesh spans full 260 m map — 260.0 x 260.0 m
+  PASS  city plateau (|x|<=48, |z|<=46) stays at height 0
+  hill heights: (78,-18)=6.15 (-45,-88)=8.95 (42,-92)=8.31 m
+  ditch depths: A(71,90)=-1.68 B(-74,86)=-1.95 C(-78,-48)=-1.13 m
+  PASS  small hills rise 5-9 m outside the city — 6.2 / 8.9 / 8.3 m
+  PASS  three dry ditches cut below ground level — -1.68 / -1.95 / -1.13 m
+  slopes: hill flank |grad|=0.22, boundary blend |grad|=0.36
+  PASS  hill flanks are gentle enough for the tank to climb — |grad|=0.22
+-- trees --
+  trees spawned=56, in group=56, trees inside city plateau=0
+  PASS  30+ trees spawned in group 'trees' — 56
+  PASS  every tree sits on the terrain surface
+  PASS  no trees inside the city plateau
+  PASS  tank collision box rests on the sloped terrain at hill foot — root lift=0.72 m (slope 0.32)
+  SHOT  res://screenshots/final_08_terrain.png
+-- hill climb --
+  after 3.0s driving toward hill (78,-18): pos=(65.17035, 4.62056, -17.98855) (start y=0.45), terrain h=4.04, visual tilt=(19.24813, -2.577381) deg, cam.y=8.58
+  PASS  tank drives up the hill slope (distance covered) — x 52 -> 65.2
+  PASS  tank climbs upward with the terrain — y 0.45 -> 4.62 m
+  PASS  tank stays on terrain surface while climbing (box support lift within slope allowance) — lift=0.58 m, slope=0.31
+  PASS  hull visually pitches to match the slope — pitch=19.25 deg
+  PASS  camera follows tank up the hill — cam.y=8.58 tank.y=4.62
+  PASS  driving uphill reduces top speed — uphill speed=6.41 m/s vs flat max 8.33 m/s (slope 0.31)
+  SHOT  res://screenshots/final_09_hilltop.png
+-- downhill speed boost --
+  downhill drive: x 67.1 -> 45.3, max speed=9.73 m/s (flat max 8.33 m/s)
+  PASS  driving downhill boosts speed above flat top speed — 9.73 > 8.33 m/s
+  PASS  tank travels back down the hill — x 67.1 -> 45.3
+-- ditch traversal --
+  ditch drive: start=(85.31788, 0.944813, 73.29534) -> end=(68.70926, 0.024974, 92.63115), lowest tank y=-1.23 at (70.78533, -1.22849, 90.20934) (terrain -1.67), mid terrain=-1.68
+  PASS  tank descends into the ditch — lowest y=-1.23 m
+  PASS  tank drives through the ditch without getting stuck — travelled 25.5 m
+  PASS  tank remains grounded on the ditch bank after crossing — lift=0.87 m, slope=0.41, floor=true
+-- crushable tree --
+  PASS  found a tree near the city grass apron for the crush test — dist=0.0 m
+  SHOT  res://screenshots/final_10_tree_crushed.png
+  tree at (56.0, 0.047544, 26.0): alive=false, in_group=false, stump_visible=true, visual_quat_angle=82.0 deg; tank.x=64.25 (start 49.00)
+  PASS  tree is crushed and removed from group 'trees'
+  PASS  stump remains visible after trunk falls
+  PASS  tree visually tips over (trunk axis no longer vertical) — basis.y(unit).y=0.14
+  PASS  tank drives through the tree without being blocked — x 49.00 -> 64.25
+  PASS  crushed tree leaves the active group — 54 -> 53
+  PASS  fallen tree finishes collapsing and hides — visible=false scale=0.010
+-- reset restores crushed tree --
+  right after reset_range (sync): in group=56, tank=(0.0, 0.0, 14.0), target_alive=true
+  after reset: Trees container=56, in group=56, Main._trees=56, initial=56, target upright_y=1.000, missing_group=[]
+  PASS  reset_range restores crushed tree (upright, visible, back in group) — upright_y=1.000
+  PASS  all trees restored to group 'trees' after reset — 56 / 56 (before crush count 54)
+-- map boundary --
+  driving toward +X map edge for 3.2s: tank stopped at (127.8496, 0.188847, 0.000404) (tank front ~130.0, map edge 130)
+  PASS  invisible boundary wall prevents leaving the enlarged map — x=127.85
+  PASS  tank stays on terrain at map edge — y=0.19
+=== RESULT: 35/35 checks passed, 0 failed ===

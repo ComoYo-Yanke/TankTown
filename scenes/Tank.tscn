@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/Tank.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://assets/tank/TankModel.tscn" id="2_model"]
+[ext_resource type="AudioStream" path="res://assets/audio/smooth_engine_loop.wav" id="3_engine"]
+[ext_resource type="AudioStream" path="res://assets/audio/track_loop.wav" id="4_track"]
+[ext_resource type="AudioStream" path="res://assets/audio/fire.ogg" id="5_fire"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tank"]
+size = Vector3(2.9, 1.9, 4.3)
+
+[node name="Tank" type="CharacterBody3D" groups=["tank"]]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 0.3
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+shape = SubResource("BoxShape3D_tank")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="ScopeCamera" type="Camera3D" parent="Model/TurretPivot/GunPitch/Muzzle"]
+near = 0.08
+far = 400.0
+fov = 26.0
+
+[node name="EngineSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_engine")
+volume_db = -14.0
+pitch_scale = 0.62
+
+[node name="TrackSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_track")
+volume_db = -50.0
+pitch_scale = 0.85
+
+[node name="FireSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_fire")
+volume_db = -2.0
+max_polyphony = 3

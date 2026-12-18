@@ -1,0 +1,80 @@
+Godot Engine v4.5.stable.mono.official.876b29033 - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4050 Laptop GPU
+
+=== Stage 5 playtest: city & destructible targets ===
+  PASS  Main scene loads — err=0
+-- buildings --
+  PASS  5 buildings placed — 5
+  PASS  5 buildings in group 'buildings' — 5
+  PASS  every building is StaticBody3D(layer 1) + BoxShape3D collider
+  PASS  Kenney GLB buildings wrapped as BuildingA..E scenes
+  BuildingE front face world z=-20.52, footprint=9.63 x 7.96, height=3.96
+  PASS  BuildingE collider front face at expected z≈-20.5 — z=-20.52
+-- targets --
+  PASS  8 targets registered in group 'targets' — group=8 main=8
+  PASS  Main tracks 8/8 targets — 8/8
+  target kinds: barrels=5 crates=3
+  PASS  5 barrels + 3 crates — barrel=5 crate=3
+  PASS  all targets have HP 2-3
+  PASS  all targets on layer 3 (value 4) for projectile Area3D mask 5
+  PASS  barrels use CylinderMesh/Shape, crates use BoxMesh/Shape placeholders
+  PASS  projectile speed increased (>= 60 m/s) — 120.0 m/s
+  PASS  no target overlaps a building footprint
+-- tank driving through street --
+  SHOT  res://screenshots/stage5_driving.png
+  t=2.5s: pos=(0.0, 0.0, 0.041694) speed=8.33 | t=3.5s: pos=(0.0, 0.0, -8.291607) speed=8.33
+  PASS  tank reaches cruise speed on street — 8.33 m/s
+  PASS  tank keeps straight line through street (no snag) — x: 0.000 -> 0.000
+  PASS  tank travels > 19 m between buildings — z 14 -> -8.29
+  PASS  tank stays on ground — y=0.000
+  PASS  tank stops after releasing W — v=0.00
+-- tank vs building collision --
+  held W 2.67s toward BuildingE (front z=-20.52): tank center z=-18.35 (free-drive would be z≈-24.2)
+  PASS  tank center never enters BuildingE footprint — tank.z=-18.35 > front=-20.52
+  PASS  tank stopped at the wall (hull front touches facade) — z=-18.35
+  PASS  tank stays upright and aligned at wall — pos=(0.0, 0.0, -18.35416)
+-- projectile vs building --
+  fired at BuildingA facade (aim=(-9.5, 1.624573, 8.188073)): shots 0 -> 1, live projectiles=0, remaining targets=8
+  PASS  shot fired toward building
+  PASS  projectile destroyed on building body — live=0
+  PASS  building hit does not count as target destruction — remaining=8
+  building impact: explosions=1 info={ "scale": 0.80000001192093, "play_sound": true, "children": ["Fireball", "ExplosionSmoke", "Sparks", "FlashLight", "ExplosionSound"], "life_left": 2.26666666666666 }
+  PASS  shell impact on building spawns explosion VFX — count=1
+  PASS  explosion contains fireball, white smoke, sparks, flash light and sound — ["Fireball", "ExplosionSmoke", "Sparks", "FlashLight", "ExplosionSound"]
+-- barrel target (HP 2) --
+  tank=(3.2, 0.0, 15.5) barrel=(3.2, 0.0, 8.5) aim=(3.2, 0.75, 8.5) locked=true barrel_target_yaw=-0.06 pitch=-2.89
+  PASS  center reticle locks onto barrel target
+  after shot 1: hp=1 alive=true remaining=8
+  PASS  barrel survives first hit with hp=1 — hp=1
+  PASS  remaining count unchanged after non-lethal hit — 8
+  PASS  non-lethal hit spawns a small explosion burst — small_fx=1
+  after shot 2: hp=0 alive=false remaining=7 in_group=false collision_layer=0
+  PASS  barrel destroyed on 2nd hit — alive=false hp=0
+  PASS  destroyed barrel removed from group 'targets'
+  PASS  remaining count decremented — 8 -> 7
+  lethal hit: big explosions=1 info={ "scale": 0.94999998807907, "play_sound": false, "children": ["Fireball", "ExplosionSmoke", "Sparks", "FlashLight"], "life_left": 2.45416666666666 }
+  PASS  destroyed barrel spawns a large explosion at its centre — count=1
+  PASS  destroyed barrel collider disabled (layer=0) — layer=0
+  disappear effect: visual.visible=false scale=0.010
+  PASS  destroyed barrel plays scale-to-zero disappear effect — visible=false scale=0.010
+  SHOT  res://screenshots/stage5_barrel_destroyed.png
+-- crate target (HP 3) --
+  tank=(3.4, 0.0, 8.5) crate=(3.4, 0.0, 1.5) aim=(3.4, 0.675, 1.5) locked=true barrel_target_yaw=-0.06 pitch=-3.46
+  PASS  center reticle locks onto crate target
+  after shot 1: hp=2 alive=true remaining=7
+  PASS  crate survives shot 1 with hp=2 — hp=2
+  after shot 2: hp=1 alive=true remaining=7
+  PASS  crate survives shot 2 with hp=1 — hp=1
+  after shot 3: hp=0 alive=false remaining=6
+  PASS  crate destroyed on 3rd hit — alive=false hp=0
+  PASS  remaining count decremented after crate — 7 -> 6
+  PASS  destroyed crate scales to zero and hides — visible=false scale=0.010
+  PASS  6 targets remain after 1 barrel + 1 crate destroyed — 6
+  SHOT  res://screenshots/stage5_crate_destroyed.png
+-- reset_range restores range --
+  PASS  reset restores 8 targets — remaining=8 group=8
+  PASS  destroyed barrel restored (hp=2, visible)
+  PASS  destroyed crate restored (hp=3, visible)
+  PASS  tank reset to spawn — pos=(0.0, 0.0, 14.0)
+  PASS  camera reset behind tank — yaw=0.00 pitch=-11.46
+=== RESULT: 49/49 checks passed, 0 failed ===

@@ -1,0 +1,50 @@
+Godot Engine v4.5.stable.mono.official.876b29033 - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4050 Laptop GPU
+
+=== FINAL RUN: 120 s gameplay session ===
+  PASS  Main scene loads standalone — err=0
+  run clock started; HUD={ "speed": "0.0 km/h", "turret": "0°", "pitch": "-5°", "targets": "8 / 8", "clear_visible": false, "clear_title": "靶场清空", "clear_sub": "按 R 键重置靶场" }
+  SHOT  res://screenshots/final_01_start.png at t=0.9s
+  t=2.1s opening screenshots done
+-- target CrateB (HP 3) at (2.8, 0.0, -5.5); driving to (2.8, 0.0, 2.0) (t=2.1s) --
+  SHOT  res://screenshots/final_02_moving.png at t=3.6s
+  autopilot -> (2.8, 0.0, 2.0): 2.4s, stopped 1.09 m from waypoint, tank=(2.527758, 0.0, 3.058395) yaw=-12 deg
+  CrateB destroyed with 3 shots (alive=false, HUD remaining=7 / 8, t=11.1s)
+  SHOT  res://screenshots/final_03_destroyed.png at t=11.3s
+-- target BarrelD (HP 2) at (3.0, 0.0, -10.0); driving to (3.0, 0.0, -2.5) (t=11.3s) --
+  autopilot -> (3.0, 0.0, -2.5): 1.6s, stopped 1.18 m from waypoint, tank=(2.872483, 0.0, -1.32761) yaw=-4 deg
+  BarrelD destroyed with 2 shots (alive=false, HUD remaining=6 / 8, t=16.4s)
+-- target CrateC (HP 3) at (-2.5, 0.0, -15.0); driving to (-2.5, 0.0, -7.5) (t=16.4s) --
+  autopilot -> (-2.5, 0.0, -7.5): 3.0s, stopped 1.19 m from waypoint, tank=(-1.796533, 0.0, -6.536154) yaw=39 deg
+  CrateC destroyed with 3 shots (alive=false, HUD remaining=5 / 8, t=26.3s)
+-- target BarrelE (HP 2) at (3.0, 0.0, -18.8); driving to (3.0, 0.0, -11.3) (t=26.3s) --
+  autopilot -> (3.0, 0.0, -11.3): 4.0s, stopped 1.23 m from waypoint, tank=(2.135302, 0.00094, -10.42561) yaw=-44 deg
+  BarrelE destroyed with 2 shots (alive=false, HUD remaining=4 / 8, t=35.4s)
+-- target BarrelC (HP 2) at (-3.8, 0.0, 0.5); driving to (-3.8, 0.0, 8.0) (t=35.4s) --
+  autopilot -> (-3.8, 0.0, 8.0): 7.4s, stopped 1.12 m from waypoint, tank=(-3.617618, 0.00094, 6.896255) yaw=168 deg
+  BarrelC destroyed with 2 shots (alive=false, HUD remaining=3 / 8, t=50.9s)
+-- target CrateA (HP 3) at (3.4, 0.0, 1.5); driving to (3.4, 0.0, 9.0) (t=50.9s) --
+  autopilot -> (3.4, 0.0, 9.0): 4.0s, stopped 1.16 m from waypoint, tank=(2.316088, 0.00094, 8.578519) yaw=-108 deg
+  CrateA destroyed with 3 shots (alive=false, HUD remaining=2 / 8, t=63.5s)
+-- target BarrelB (HP 2) at (-3.2, 0.0, 8.0); driving to (-3.2, 0.0, 15.5) (t=63.5s) --
+  autopilot -> (-3.2, 0.0, 15.5): 4.9s, stopped 1.16 m from waypoint, tank=(-2.563422, 0.00094, 14.52806) yaw=144 deg
+  BarrelB destroyed with 2 shots (alive=false, HUD remaining=1 / 8, t=75.4s)
+-- target BarrelA (HP 2) at (3.2, 0.0, 8.5); driving to (3.2, 0.0, 16.0) (t=75.4s) --
+  autopilot -> (3.2, 0.0, 16.0): 4.5s, stopped 1.14 m from waypoint, tank=(2.113374, 0.00094, 15.64553) yaw=-105 deg
+  BarrelA destroyed with 2 shots (alive=false, HUD remaining=0 / 8, t=87.0s)
+  PASS  all 8 targets destroyed in the live run — 8/8
+  PASS  no targets remain in group 'targets' — remaining=0
+  PASS  range cleared banner visible — HUD=0 / 8
+  PASS  banner title is 靶场清空 — 靶场清空
+  PASS  moving & destroyed screenshots taken — moving=true destroyed=true
+  clear stats: shots=19, assists=0, t=87.3s
+  SHOT  res://screenshots/final_04_range_cleared.png at t=87.4s
+-- continuing session with slow camera orbit until t=120s --
+  t=87.9s: still running, HUD targets=0 / 8, clear_banner=true, clear_sound.playing=true, objects=3056
+  t=88.5s: still running, HUD targets=0 / 8, clear_banner=true, clear_sound.playing=true, objects=3056
+  t=90.3s: still running, HUD targets=0 / 8, clear_banner=true, clear_sound.playing=true, objects=3030
+  t=120.3s: still running, HUD targets=0 / 8, clear_banner=true, clear_sound.playing=false, objects=3029
+  PASS  session ran for a full 120 seconds — 120.3 s
+  PASS  cleared state persists at end of 2-minute run — HUD=0 / 8
+  PASS  no leaked projectiles at end of run — live=0
+=== FINAL RESULT: 9/9 checks passed, 0 failed; elapsed=120.3s; shots=19; assists=0 ===

@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/CameraRig.gd" id="1_script"]
+
+[node name="CameraRig" type="Node3D" groups=["camera_rig"]]
+script = ExtResource("1_script")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+rotation = Vector3(-0.2, 0, 0)
+collision_mask = 1
+spring_length = 7.5
+margin = 0.45
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]
+current = true
+fov = 60.0
+near = 0.08
+far = 400.0

@@ -1,0 +1,206 @@
+Godot Engine v4.5.stable.mono.official.876b29033 - https://godotengine.org
+Vulkan 1.4.357 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 4050 Laptop GPU
+
+=== Stage 4 playtest (center dot reticle + mouse orbit camera + auto-aiming turret & gun elevation) ===
+  PASS  Main scene loads — err=0
+-- structure & tuning --
+  PASS  TankModel has AnimationPlayer for track FX
+  PASS  GunPitch node under TurretPivot (elevation pivot)
+  PASS  turret pivot is offset from hull origin
+  tuning: max_forward=8.3 m/s, max_reverse=2.8, accel=5.0, hull_turn=36 deg/s, turret_traverse=38 deg/s, gun_pitch=[-8, 22] deg @ 30 deg/s, projectile=120 m/s, reload=2.50s
+  PASS  shell reload takes time — 2.50 s
+  PASS  hull top speed is 30 km/h and turn rate is limited — 30.0 km/h, turn 36 deg/s
+  PASS  turret traverse is speed-limited — 38 deg/s
+  PASS  gun has meaningful elevation range — [-8, 22] deg
+  PASS  projectile speed raised further (>= 110 m/s) — 120 m/s
+  PASS  hull main armour uses procedural camo ShaderMaterial
+  PASS  road wheels keep original material (not camo)
+  PASS  turret main armour uses procedural camo ShaderMaterial
+  PASS  gun barrel keeps original metal material
+  PASS  exhaust smoke particle system exists
+-- center reticle & mouse-driven camera --
+  PASS  UI reticle Control exists
+  reticle anchors L/T/R/B = 0.50/0.50/0.50/0.50, global center=(720.0, 405.0), viewport center=(720.0, 405.0)
+  PASS  reticle anchored to screen center (0.5/0.5 anchors) — size=(80.0, 80.0)
+  PASS  reticle renders at viewport center — offset=0.00 px
+  PASS  reticle script draws the small center dot — script=res://scripts/Reticle.gd
+  PASS  aim ray always originates at fixed screen center — aim_screen=(720.0, 405.0)
+  PASS  OS cursor locked to screen center & hidden (CAPTURED mode) — mode=2
+  PASS  camera starts behind hull at default pitch — yaw=0.00 pitch=-11.46
+  initial aim point=(0.0, 0.0, 1.173802) -> projects to (720.0, 405.0) (center=(720.0, 405.0)), turret target yaw=-0.03 pitch=-4.85
+  PASS  world aim point lies exactly under the center reticle — offset=0.00 px
+-- mouse look: camera orbit yaw + turret auto-aim --
+  apply mouse dx=+300px: orbit target=-48.00 deg, camera yaw after 3 frames=-18.89 deg (smooth, not instant)
+  PASS  mouse dx=+300px turns camera right by 48 deg (0.16 deg/px) — orbit=-48.00 deg
+  PASS  camera yaw is smoothly interpolated (no instant snap) — yaw@3f=-18.89 deg
+  camera settled in 0.50s: yaw=-47.80 deg; turret target=-46.40 deg, actual=-20.93 deg after 3f
+  PASS  camera reaches -48 deg orbit — -47.80 deg
+  PASS  camera orbit does NOT rotate the chassis — hull=0.00 deg
+  PASS  turret target follows center reticle world point (≈ camera direction) — target=-46.40 deg, camera=-47.80 deg
+  PASS  turret does NOT snap instantly (traverse speed limited) — actual=-20.93 target=-46.40
+  turret settled in 0.68s (41 frames, expected ~40): actual=-46.60 target=-46.60; camera forward·barrel(horizontal)=0.99970; aim_unproj=(719.9999, 405.0)
+  PASS  turret converges to auto-aim target under center reticle — actual=-46.60 target=-46.40
+  PASS  traverse time matches 38 deg/s cap — 41 vs ~40 frames
+  PASS  barrel points along the camera's look direction (center reticle) — dot=0.99970
+  PASS  aim point stays under screen-center dot while camera orbits — unproj=(719.9999, 405.0)
+  SHOT  res://screenshots/stage4_reticle_right.png
+-- mouse look pitch -> gun elevation --
+  mouse dy=-400px -> camera pitch target=10.31 deg (early actual=-2.89, clamped max=10.31) -> gun pitch target=11.26 actual=11.26, barrel dir.y=0.195, aim=(0.000091, 17.36975, -67.16714)
+  PASS  camera pitch is smooth and clamped at upper limit — target=10.31 early=-2.89 actual=10.31
+  PASS  looking up makes center reticle aim upward (target pitch > 5 deg) — 11.26 deg
+  PASS  gun reaches upward elevation — actual=11.26 target=11.26
+  PASS  barrel tilts upward with elevation — dir.y=0.195
+  PASS  chassis stays put while camera/gun aim — hull=0.00 deg
+  SHOT  res://screenshots/stage4_elevation_up.png
+  mouse dy=+500px -> camera pitch target=-44.69 deg (early=-5.28, actual=-44.67, clamp min=-44.69) -> gun pitch target=-8.00 actual=-8.00, barrel dir.y=-0.139
+  PASS  camera pitches down to lower clamp — actual=-44.67 target=-44.69
+  PASS  looking down aims gun downward / clamps at min pitch — target=-8.00 deg (min -8)
+  PASS  gun reaches downward elevation within limit — actual=-8.00
+  PASS  barrel tilts downward with negative elevation — dir.y=-0.139
+  SHOT  res://screenshots/stage4_elevation_down.png
+  PASS  reset_view returns camera & turret to forward — rig=0.00 turret=-0.03
+-- scope toggle via right mouse button --
+  PASS  scope OFF by default (normal FOV 60, third-person)
+  PASS  right mouse click toggles scope ON
+  PASS  scope transition is smooth (not instant) — blend@2f=0.15
+  scope ON: blend=1.00 fov=26.0 spring=4.20 mask_visible=true mask_alpha=1.00 reticle_scope=true
+  PASS  scope ON reaches zoomed FOV and closer spring arm — fov=26.0 spring=4.20
+  PASS  scope vignette mask visible
+  PASS  reticle switches to scope crosshair
+  SHOT  res://screenshots/stage4_scope.png
+  PASS  second right click toggles scope OFF
+  scope OFF: blend=0.00 fov=60.0 spring=7.50 mask_visible=false reticle_scope=false
+  PASS  scope OFF restores normal FOV and spring arm — fov=60.0 spring=7.50
+  PASS  scope vignette and crosshair hidden after toggle off
+-- Shift freezes turret aim (camera still orbits with mouse) --
+  PASS  turret aim is not frozen without Shift
+  real Shift key: Input.is_action_pressed('freeze_aim')=true, tank.is_aim_frozen=true
+  PASS  holding Shift activates freeze_aim and freezes turret aim
+  PASS  held freeze_aim action keeps turret aim frozen
+  frozen: camera yaw 0.00 -> -47.86 deg; turret actual=-0.03 target=-0.03 pitch_target=-4.85 (before actual=-0.03 target=-0.03 pitch_target=-4.85)
+  PASS  mouse still moves the camera while Shift is held — camera yaw=-47.86 deg
+  PASS  turret/gun aim targets stay fixed while Shift is held — target yaw=-0.03 pitch=-4.85
+  PASS  turret keeps its frozen direction while camera orbits — turret=-0.03 deg (before -0.03)
+  SHOT  res://screenshots/stage4_aim_frozen.png
+  Shift released: frozen=false, new turret target=-46.53 deg (camera world yaw=-47.86 deg)
+  PASS  releasing Shift resumes turret auto-aim toward the new center reticle point — target=-46.53 deg
+  PASS  turret turns to the new aim direction after Shift release — actual=-46.60 target=-46.60
+-- audio setup (downloaded CC0 sources) --
+  PASS  engine & track loops playing — engine=true track=true
+  PASS  engine WAV loop enabled (downloaded engine_loop.wav) — loop_mode=1
+  PASS  track loop enabled (dedicated downloaded tracked-vehicle recording track_loop.wav) — path=res://assets/audio/track_loop.wav loop=1
+  PASS  fire sound is downloaded OGG — res://assets/audio/fire.ogg
+  PASS  shell starts loaded and reload ring hidden
+-- center reticle on target, auto-aim, fire & Area3D hit --
+  center ray aim point=(0.0, 0.9, 7.0), on_target=true, dummy aim centre=(0.0, 0.9, 7.0)
+  PASS  center reticle resting on target sets aiming-at-target state
+  PASS  auto-aim locks to target centre — aim=(0.0, 0.9, 7.0) expected=(0.0, 0.9, 7.0)
+  aim locked in 0.03s: yaw=-0.06 pitch=-1.85, barrel=(0.001078, -0.032259, -0.999479), to_dummy=(-0.000944, -0.047366, -0.998877) dot=0.99988, muzzle=(0.003747, 1.088086, 10.96642)
+  PASS  turret yaw + gun pitch align barrel with target centre — dot=0.99988
+  PASS  left mouse fires a projectile — shots=1
+  PASS  exactly one projectile spawned — live=1
+  PASS  fire sound playing — volume=-2.0 dB
+  after firing: reloading=true progress=0.013 time_left=2.47s ring_visible=true
+  PASS  firing starts reload (cannot fire instantly again)
+  PASS  reload progress starts near 0 and grows — 0.013
+  PASS  reload ring is shown around the center reticle while reloading
+  fire VFX right after shot: { "flash_visible": true, "core_visible": true, "flash_scale": 1.95748341083527, "flash_texture": "res://assets/vfx/muzzle_flash.png", "light_energy": 9.0, "light_range": 14.0, "smoke_emitting": true, "smoke_amount": 26, "smoke_lifetime": 2.2, "smoke_texture": "res://assets/vfx/smoke_puff.png", "smoke_bursts": 1, "fire_particles_emitting": true, "fire_particles_amount": 18, "fire_particles_lifetime": 0.4 }
+  PASS  muzzle flash (sprite + core) visible on firing
+  PASS  muzzle flash sprite is large (>= 1.9 m quad) — scale=1.96
+  PASS  flash uses downloaded CC0 fire texture — res://assets/vfx/muzzle_flash.png
+  PASS  muzzle light is stronger and larger than before — energy=9.0 range=14.0
+  PASS  muzzle smoke burst emitting on firing — amount=26 lifetime=2.2s
+  PASS  smoke uses downloaded CC0 smoke texture — res://assets/vfx/smoke_puff.png
+  PASS  large muzzle flame particle burst emitting on firing — amount=18 lifetime=0.40s
+  PASS  smoke/fire burst counter incremented — 1
+  recoil (+2f): hull_kick=0.32 deg, barrel_climb=2.05 deg, gun_slide=0.27 m, recoil_kick=0.80, camera_v_offset=0.000, rig_has_shake=false
+  PASS  firing triggers recoil impulse on the tank — kick=0.80
+  recoil hull motion: hop=0.003 m, backward=0.0000 m
+  PASS  hull begins a slight nose-up rock from firing recoil — pitch@2f=0.32 deg
+  PASS  hull does not jump upward as a whole (no vertical recoil hop) — vertical offset=0.0027 m
+  PASS  hull does not move backward from recoil — back=0.0000 m
+  PASS  gun barrel climbs slightly from firing recoil — +2.05 deg above target
+  PASS  gun visibly slides back along its mount — 0.27 m
+  PASS  camera receives no recoil kick or shake (recoil is tank-only) — v_offset=0.000
+  recoil sway (0.8s, every 4f): max=0.56 deg, min=-0.11 deg, samples=[0.56322854757309, 0.54936534166336, 0.33974668383598, 0.10921980440617, -0.04675786942244, -0.10778380930424, -0.09864713251591, -0.05767097696662, -0.01583282463253, 0.01100375317037, 0.02041197381914, 0.01760333962739]
+  PASS  hull nose lifts only slightly (peak under ~1 deg) — peak=+0.56 deg
+  PASS  hull sways gently through level (damped rebound) — rebound=-0.11 deg
+  PASS  recoil sway mostly damps out within ~0.8 s — last=0.02 deg
+  SHOT  res://screenshots/stage4_firing.png
+  after impact: dummy.hit_count=1 last_damage=1 live=0
+  PASS  Area3D body_entered hits target via take_damage — hits=1
+  PASS  projectile passes damage=1 — damage=1
+  PASS  projectile destroyed on hit — live=0
+  holding fire during reload: shots 1 -> 1, progress 0.013 -> 0.493, ring_visible=true
+  PASS  firing is blocked while reloading (holding LMB does not fire) — shots=1
+  PASS  reload ring progress increases over time — 0.013 -> 0.493
+  PASS  reload ring still visible mid-reload
+  mid-reload ring: progress=0.49 visible=true
+  SHOT  res://screenshots/stage4_reload_ring.png
+  reload finished: elapsed=2548 ms (~2.50s expected), progress=1.000, ring_visible=false, extra_frames=78
+  PASS  reload completes and progress reaches 1.0
+  PASS  reload takes about reload_time (2.5 s) — 2548 ms
+  PASS  reload ring disappears after reload completes
+  PASS  muzzle flash & light fade out after flash time
+  PASS  one-shot smoke emission has finished after its lifetime — bursts=1
+  PASS  one-shot muzzle flame burst has finished
+  recoil recovered: kick=0.000, hull_kick=0.000 deg, gun_slide=0.000 m, barrel_climb=-0.000 deg
+  PASS  recoil fully recovers on the tank (hull, barrel, gun slide) — hull=0.00 deg slide=0.00 m
+  PASS  no accidental shot fired after reload while LMB released — shots=1
+-- projectile lifetime (3 s) with elevated shot --
+  elevated shot: gun pitch=11.24 deg, live=1, proj_dir.y=0.193
+  PASS  unobstructed projectile alive shortly after launch — live=1
+  PASS  elevated shot projectile actually flies upward — dir.y=0.193
+  PASS  projectile still alive before 3 s — live=1
+  PASS  projectile auto-destroyed after 3 s lifetime — live=0
+-- dispersion ring (bloom) & random shell fall --
+  stationary: dispersion=0.650 deg, ring radius=11.50 px
+  PASS  dispersion settles to base value when stationary — 0.650 deg (base 0.65)
+  PASS  dispersion ring shows base radius when settled — 11.50 px
+  after firing +10f: shots 2 -> 3, dispersion=1.750 deg (bloom=1.71 deg), ring=18.66 px
+  PASS  firing expands dispersion (bloom) — 0.650 -> 1.750 deg
+  PASS  dispersion ring visibly expands after firing — 11.50 -> 18.66 px
+  after bloom decay: dispersion=0.650 deg, ring=11.50 px
+  PASS  dispersion and ring shrink back after bloom decays — disp 1.750 -> 0.650, ring 18.66 -> 11.50
+  12 probe shots at ring=0.65 deg: mean error=0.243, min=0.002, max=0.622 deg; max |error - actual direction deviation|=0.0173 deg
+  PASS  every shell lands inside the dispersion ring — max=0.622 <= ring 0.650 deg
+  PASS  shells cluster near the centre (mean error well below ring radius) — mean=0.243 vs ring 0.650 deg
+  PASS  scatter reaches outward within ring (not fixed or zero offset) — max=0.622 deg, min=0.002 deg
+  PASS  actual projectile direction matches recorded yaw/pitch random error — diff=0.0173 deg
+-- track animation & audio dynamics --
+  DBG before driving: shots_fired=15 reload_left=0.05 recoil_kick=0.000 tilt=(0.0, 0.0)
+  SHOT  res://screenshots/stage4_audio_moving.png
+  suspension: accelerating tilt=(3.683891, 0.077146) deg (pitch, roll); braking tilt=(-1.918619, 0.10811) deg at speed 5.67 m/s; exhaust moving=true
+  PASS  accelerating lifts the nose (suspension pitch > 0) — pitch=3.68 deg
+  PASS  straight acceleration has ~no roll — roll=0.08 deg
+  PASS  releasing throttle / braking dips the nose (suspension pitch < 0) — pitch=-1.92 deg
+  PASS  exhaust white smoke emitting while driving
+  moving 1.67s: speed=8.33 m/s; engine pitch 0.62 -> 1.11, vol -14.0 -> -5.0 dB; track vol=-11.5 dB pitch=1.02; clanks=8
+  track anim: mid={ "clip": "TankArmature|Tank_Forward", "speed_scale": 0.9225018620491, "position": 0.39910002701569 } end={ "clip": "TankArmature|Tank_Forward", "speed_scale": 1.79999995231628, "position": 0.30011302236748 }; bone pos start=(-0.014, 0.0, -0.0) mid=(-0.021058, 0.0, -0.0) end=(-0.019307, 0.0, -0.0)
+  PASS  reaches the slower max speed — 8.33 / 8.33 m/s
+  PASS  engine pitch rises with speed — 0.62 -> 1.11
+  PASS  engine volume rises with speed — -14.0 -> -5.0 dB
+  PASS  downloaded track loop audible and pitched up while moving — vol=-11.5 dB pitch=1.02
+  PASS  track metal clank one-shots triggered while moving — clanks=8
+  PASS  track animation: Tank_Forward clip playing fast — clip=TankArmature|Tank_Forward speed=1.80
+  PASS  track link bone actually moves (dynamic track FX) — pos (-0.014, 0.0, -0.0) -> (-0.021058, 0.0, -0.0) -> (-0.019307, 0.0, -0.0)
+  stopped after 0.77s: speed=0.00, engine pitch=0.66 vol=-14.0 dB, track vol=-40.8 dB, anim speed=0.00
+  PASS  track loop fades out when stopped — track vol=-40.8 dB
+  PASS  engine returns to idle — pitch=0.66 vol=-14.0
+  PASS  track animation stops when stationary — speed_scale=0.00
+  PASS  suspension settles back to level when stopped — pitch=0.00 roll=0.00
+  PASS  exhaust smoke stops when stationary
+  stationary 30-frame visual jitter = 0.0000000 (pos m / rot rad) 
+  DBG at jitter check: shots_fired=15 reload_left=0.00 recoil_kick=0.000 fire_pressed=false
+  PASS  no visual jitter while tank is stationary — max delta=0.0000000
+  turning left at speed: tilt=(3.454986, -2.417131) deg (pitch, roll), exhaust=true
+  PASS  turning left at speed rolls hull outward (negative roll) — roll=-2.42 deg
+  PASS  exhaust smoke active while manoeuvring
+  PASS  driving expands dispersion (speed bloom) — base 0.65 -> accel 1.29 -> fast 2.45 deg
+  PASS  dispersion ring grows while driving — 11.50 -> 20.66 px
+  PASS  turning at speed expands dispersion further — 2.45 -> 2.93 deg
+  PASS  suspension & exhaust return to rest after manoeuvre — pitch=0.00 roll=0.00
+  dispersion after manoeuvre stopped: 2.928 -> 0.650 deg, ring 11.51 px (base 11.50 px)
+  PASS  dispersion shrinks back after stopping — 2.93 -> 0.65 deg
+  PASS  dispersion ring shrinks back to base radius — 11.51 px
+=== RESULT: 143/143 checks passed, 0 failed ===
