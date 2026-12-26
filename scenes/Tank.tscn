@@ -21,11 +21,6 @@ shape = SubResource("BoxShape3D_tank")
 
 [node name="Model" parent="." instance=ExtResource("2_model")]
 
-[node name="ScopeCamera" type="Camera3D" parent="Model/TurretPivot/GunPitch/Muzzle"]
-near = 0.08
-far = 400.0
-fov = 26.0
-
 [node name="EngineSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_engine")
 volume_db = -14.0

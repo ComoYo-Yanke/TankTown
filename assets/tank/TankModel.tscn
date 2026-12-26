@@ -2897,6 +2897,11 @@ skeleton = NodePath("")
 [node name="Muzzle" type="Marker3D" parent="TurretPivot/GunPitch"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.382804e-06, 1.1920929e-07, -2.8452582)
 
+[node name="ScopeCamera" type="Camera3D" parent="TurretPivot/GunPitch/Muzzle"]
+near = 0.08
+far = 400.0
+fov = 26.0
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
 &"": SubResource("AnimationLibrary_8vbpt")
